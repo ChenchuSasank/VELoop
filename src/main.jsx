@@ -1,5 +1,5 @@
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.css'
 import LevelDashboard from './pages/LevelDashboard/LevelDashboard'
@@ -12,13 +12,14 @@ import Profile from './pages/Profile/Profile'
 import { ProgressProvider } from './hooks/useProgress'
 import { ThemeProvider } from './hooks/useTheme'
 
+const useHash = import.meta.env.VITE_USE_HASH_ROUTER === 'true'
+const Router = useHash ? HashRouter : BrowserRouter
+const routerProps = useHash ? {} : { basename: import.meta.env.BASE_URL.replace(/\/$/, '') }
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <ThemeProvider>
     <ProgressProvider>
-      <BrowserRouter
-        basename={import.meta.env.BASE_URL.replace(/\/$/, '')}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
+      <Router {...routerProps} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/Lvl-Dashboard" element={<LevelDashboard />} />
@@ -30,7 +31,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           </Route>
           <Route path="*" element={<Navigate to="/Lvl-Dashboard" replace />} />
         </Routes>
-      </BrowserRouter>
+      </Router>
     </ProgressProvider>
   </ThemeProvider>
 )
