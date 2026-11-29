@@ -15,7 +15,10 @@ import { ThemeProvider } from './hooks/useTheme'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <ThemeProvider>
     <ProgressProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <BrowserRouter
+        basename={import.meta.env.BASE_URL.replace(/\/$/, '')}
+        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+      >
         <Routes>
           <Route element={<Layout />}>
             <Route path="/Lvl-Dashboard" element={<LevelDashboard />} />
