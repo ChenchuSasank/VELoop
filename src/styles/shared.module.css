@@ -89,3 +89,25 @@
 .fill {
   box-shadow: 0 0 14px rgba(232, 184, 74, .6), inset 0 2px 0 rgba(255, 255, 255, .45);
 }
+
+.fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, .5) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: sheen 3s ease-in-out infinite;
+}
+
+@keyframes sheen {
+
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}

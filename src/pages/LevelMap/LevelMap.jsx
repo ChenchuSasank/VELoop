@@ -26,6 +26,7 @@ export default function LevelMap() {
 
   const playLink = `/Lvl-Dashboard/play/${unlocked}${completed > 0 ? '?go=1' : ''}`
   const playLabel = completed === 0 && !stars[1] ? 'Start Level 1' : `Continue Level ${unlocked}`
+  const ahead = milestones.filter((m) => m.level > completed).slice(0, 3)
   const stateOf = (n) => (n < unlocked ? 'done' : n === unlocked ? 'current' : n === unlocked + 1 ? 'next' : 'locked')
   const isMilestone = (n) => milestones.some((m) => m.level === n)
   const pick = (n) => { setSelected(n); setPicked(true) }
@@ -49,6 +50,25 @@ export default function LevelMap() {
           </p>
         </div>
       </section>
+
+      {ahead.length > 0 && (
+        <section className={styles.ahead} aria-label="Rewards ahead">
+          <span className={styles.eyebrow}>Rewards ahead</span>
+          <div className={styles.aheadGrid}>
+            {ahead.map((m) => {
+              const p = Math.min(100, Math.round((completed / m.level) * 100))
+              return (
+                <div key={m.level} className={styles.rw}>
+                  <span className={styles.rwIcon}><Gift size={18} /></span>
+                  <b>{m.text}</b>
+                  <small>Level {m.level} · {m.level - completed} to go</small>
+                  <div className={shared.bar}><div className={shared.fill} style={{ width: p + '%' }} /></div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
 
       <div className={styles.layout}>
         <aside className={`${styles.detail} ${picked ? styles.open : ''}`} style={{ '--h': sel.hue }}>
@@ -77,7 +97,7 @@ export default function LevelMap() {
             {rows.map((n, i) => {
               const c = levelConfig(n)
               return (
-                <button key={n} id={`lvl-${n}`} className={`${styles.row} ${i % 2 ? styles.flip : ''} ${selected === n ? styles.sel : ''}`} onClick={() => pick(n)} aria-label={`Level ${n}`} style={{ '--h': c.hue }}>
+                <button key={n} id={`lvl-${n}`} className={`${styles.row} ${i % 2 ? styles.flip : ''} ${selected === n ? styles.sel : ''}`} onClick={() => pick(n)} aria-label={`Level ${n}`} style={{ '--h': c.hue, '--i': Math.min(i, 12) }}>
                   <span className={styles.node}><LevelBadge n={n} size={78} state={stateOf(n)} /></span>
                   <span className={styles.label}>
                     <b>Level {n}</b>

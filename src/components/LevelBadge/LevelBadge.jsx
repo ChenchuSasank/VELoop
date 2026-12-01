@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Lock, Check } from 'lucide-react'
-import { levelConfig } from '../../data/levels'
+import { levelConfig, levelTier, TIER_NAMES } from '../../data/levels'
 import styles from './LevelBadge.module.css'
 
 const SHAPES = [
@@ -12,11 +12,11 @@ const SHAPES = [
 ]
 const FACE = 'translate(60 66) scale(.84) translate(-60 -66)'
 
-export default function LevelBadge({ n, size = 96, state = 'done' }) {
+export default function LevelBadge({ n, size = 96, state = 'done', ribbon = false }) {
   const id = useId().replace(/:/g, '')
   const h = levelConfig(n).hue
   const shape = SHAPES[(n - 1) % 5]
-  const tier = Math.min(4, Math.floor((n - 1) / 5))
+  const tier = levelTier(n)
   const gems = tier + 1
   const fontSize = n > 99 ? 30 : n > 9 ? 40 : 48
   const c = (s, l, a) => `hsl(${h} ${s}% ${l}%${a ? ` / ${a}` : ''})`
@@ -72,6 +72,13 @@ export default function LevelBadge({ n, size = 96, state = 'done' }) {
               <text x="60" y="47" textAnchor="middle" fontSize="9" fontWeight="700" letterSpacing="3" fill={c(60, 78)} opacity=".85">LEVEL</text>
               <text x="60" y="84" textAnchor="middle" fontSize={fontSize} fontWeight="800" fill={`url(#${id}t)`} stroke="rgba(0,0,0,.55)" strokeWidth=".7">{n}</text>
             </>
+          )}
+
+          {ribbon && state !== 'locked' && (
+            <g>
+              <path d="M12 108 H108 L102 118 L108 128 H12 L18 118 Z" fill={c(60, 22)} stroke={c(80, 70, 0.85)} strokeWidth="1" strokeLinejoin="round" />
+              <text x="60" y="121.2" textAnchor="middle" fontSize="8" fontWeight="800" letterSpacing="2.5" fill={c(70, 86)}>{TIER_NAMES[tier].toUpperCase()}</text>
+            </g>
           )}
 
           {Array.from({ length: gems }, (_, i) => (

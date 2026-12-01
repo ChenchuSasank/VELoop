@@ -30,3 +30,6 @@ export function levelReward(n) {
 export function nextMilestone(completed) {
   return milestones.find((m) => m.level > completed) || null
 }
+
+export const TIER_NAMES = ['Rookie', 'Challenger', 'Elite', 'Master', 'Legend']
+export const levelTier = (n) => Math.min(4, Math.floor((n - 1) / 5))
