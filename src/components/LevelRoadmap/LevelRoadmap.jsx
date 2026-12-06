@@ -28,7 +28,7 @@ export default function LevelRoadmap({ currentLevel }) {
           const s = stateOf(n)
           return (
             <button key={n} className={`${styles.node} ${styles[s]}`} onClick={() => setSelected(n)} aria-pressed={selected === n}>
-              <LevelBadge n={n} size={58} state={s === 'completed' ? 'done' : s} />
+              <LevelBadge n={n} size={62} state={s === 'completed' ? 'done' : s} />
               <b>Level {n}</b>
               <small>{label[s]}</small>
             </button>

@@ -118,3 +118,7 @@
     transform: translateY(-5px);
   }
 }
+
+.badgeWrap {
+  width: clamp(124px, 38vw, 170px);
+}

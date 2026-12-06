@@ -6,12 +6,12 @@
 
 .art {
     display: block;
-    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .55)) drop-shadow(0 0 10px hsl(var(--h) 80% 55% / .28));
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .6)) drop-shadow(0 0 12px hsl(var(--h) 80% 55% / .3));
     transition: transform .25s;
 }
 
 .wrap:hover .art {
-    transform: translateY(-2px) scale(1.03);
+    transform: translateY(-2px) scale(1.04);
 }
 
 .current .art {
@@ -20,33 +20,44 @@
 
 @keyframes glow {
     50% {
-        filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .55)) drop-shadow(0 0 20px hsl(var(--h) 85% 60% / .7));
+        filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .6)) drop-shadow(0 0 22px hsl(var(--h) 90% 62% / .75));
     }
 }
 
 .next .art {
-    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .55)) drop-shadow(0 0 8px hsl(var(--h) 80% 55% / .2)) saturate(.8);
+    filter: drop-shadow(0 8px 8px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px hsl(var(--h) 80% 55% / .25));
 }
 
 .locked .art {
-    filter: grayscale(1) brightness(.5) drop-shadow(0 6px 6px rgba(0, 0, 0, .5));
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .55)) drop-shadow(0 0 8px rgba(160, 170, 200, .18));
 }
 
-.lock {
-    position: absolute;
-    left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%);
-    color: #d5d9ee;
-    filter: drop-shadow(0 2px 4px #000);
+.spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: .25;
+        transform: scale(.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
 }
 
 .check {
     position: absolute;
-    right: -2%;
-    bottom: 8%;
-    width: calc(var(--s) * .28);
-    height: calc(var(--s) * .28);
+    right: 4%;
+    bottom: 14%;
+    width: calc(var(--s) * .27);
+    height: calc(var(--s) * .27);
     border-radius: 50%;
     display: grid;
     place-items: center;
@@ -57,7 +68,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .current .art {
+
+    .current .art,
+    .spark {
         animation: none;
     }
 }

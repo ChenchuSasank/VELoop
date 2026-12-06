@@ -396,3 +396,139 @@
         transform: translateY(12px);
     }
 }
+
+.row {
+    grid-template-columns: 1fr 104px 1fr;
+}
+
+.node {
+    position: relative;
+    width: 104px;
+    height: 104px;
+}
+
+.node::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    pointer-events: none;
+}
+
+.s_done .node::before {
+    border-color: rgba(232, 184, 74, .5);
+}
+
+.s_current .node::before {
+    border-color: #ffe08a;
+    box-shadow: 0 0 22px rgba(232, 184, 74, .55), inset 0 0 14px rgba(232, 184, 74, .25);
+    animation: ring 2.2s ease-in-out infinite;
+}
+
+.s_next .node::before {
+    border-style: dashed;
+    border-color: rgba(165, 139, 255, .65);
+}
+
+.s_locked .node::before {
+    border-color: rgba(255, 255, 255, .08);
+}
+
+@keyframes ring {
+    50% {
+        box-shadow: 0 0 34px rgba(232, 184, 74, .85), inset 0 0 20px rgba(232, 184, 74, .35);
+    }
+}
+
+.status {
+    font-style: normal;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: .15rem;
+}
+
+.s_done .status {
+    color: var(--green);
+}
+
+.s_current .status {
+    color: var(--gold);
+}
+
+.s_next .status {
+    color: #a58bff;
+}
+
+.s_locked .status {
+    color: var(--muted);
+}
+
+.s_locked .label b {
+    color: #9aa0b8;
+}
+
+.path::before {
+    width: 4px;
+    margin-left: -2px;
+    box-shadow: none;
+    background: repeating-linear-gradient(to bottom, #3a3f63 0 7px, transparent 7px 14px);
+}
+
+.path::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 6px;
+    margin-left: -3px;
+    height: var(--fill);
+    border-radius: 9px;
+    background: linear-gradient(to bottom, #c8902f 0, #ffe9a8 50%, #c8902f 100%);
+    background-size: 100% 90px;
+    box-shadow: 0 0 16px rgba(232, 184, 74, .5);
+    animation: flow 2s linear infinite;
+}
+
+@keyframes flow {
+    to {
+        background-position: 0 90px;
+    }
+}
+
+@media (max-width: 575px) {
+    .row {
+        grid-template-columns: 1fr 94px 1fr;
+    }
+
+    .node {
+        width: 94px;
+        height: 94px;
+    }
+}
+
+.row {
+    z-index: 1;
+}
+
+.path::before,
+.path::after {
+    z-index: 0;
+}
+
+@media (max-width: 575px) {
+    .aheadGrid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: .6rem;
+        padding-bottom: .3rem;
+    }
+
+    .rw {
+        flex: 0 0 74%;
+        scroll-snap-align: start;
+    }
+}
