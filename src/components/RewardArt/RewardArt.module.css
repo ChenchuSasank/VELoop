@@ -1,0 +1,41 @@
+.art {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .55));
+    transition: transform .25s, filter .25s;
+    animation: bob 4s ease-in-out infinite;
+}
+
+.one {
+    width: var(--w);
+}
+
+.many {
+    width: calc(var(--w) * .72);
+    margin: 0 -.12em;
+}
+
+.art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.dim {
+    filter: grayscale(.85) brightness(.7) drop-shadow(0 4px 4px rgba(0, 0, 0, .5));
+    animation: none;
+}
+
+@keyframes bob {
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .art {
+        animation: none;
+    }
+}

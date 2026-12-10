@@ -62,3 +62,25 @@
     padding-bottom: 0;
   }
 }
+
+.nav a {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  right: .25rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5d5d;
+  box-shadow: 0 0 0 2px #11131f;
+  animation: ping 1.8s ease-in-out infinite;
+}
+
+@keyframes ping {
+  50% {
+    transform: scale(1.35);
+  }
+}

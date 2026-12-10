@@ -1,0 +1,104 @@
+.scene {
+    position: relative;
+    width: 100%;
+    height: 118px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: inset 0 0 30px #000a;
+    background: radial-gradient(1.5px 1.5px at 14% 22%, #fffa, transparent), radial-gradient(1px 1px at 40% 12%, #fff8, transparent), radial-gradient(1.5px 1.5px at 66% 28%, #fff9, transparent), radial-gradient(1px 1px at 88% 16%, #fff8, transparent), linear-gradient(hsl(var(--h) 40% 9%), hsl(var(--h) 45% 24%) 85%, hsl(var(--h) 55% 34%));
+}
+
+.orb {
+    position: absolute;
+    top: 12%;
+    right: 12%;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff6d8, hsl(var(--h) 80% 70%) 55%, transparent 72%);
+    box-shadow: 0 0 26px hsl(var(--h) 80% 65% / .7);
+}
+
+.far,
+.near {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.far {
+    height: 62%;
+    background: hsl(var(--h) 35% 17%);
+    opacity: .8;
+    transform: scaleX(-1);
+}
+
+.near {
+    height: 42%;
+    background: hsl(var(--h) 38% 9%);
+}
+
+.bg0 .far,
+.bg0 .near {
+    clip-path: polygon(0 100%, 0 55%, 8% 55%, 8% 35%, 16% 35%, 16% 60%, 24% 60%, 24% 25%, 33% 25%, 33% 50%, 42% 50%, 42% 40%, 52% 40%, 52% 65%, 62% 65%, 62% 30%, 72% 30%, 72% 55%, 82% 55%, 82% 38%, 92% 38%, 92% 60%, 100% 60%, 100% 100%);
+}
+
+.bg1 .far,
+.bg1 .near {
+    clip-path: polygon(0 100%, 0 70%, 15% 30%, 30% 65%, 45% 20%, 62% 70%, 78% 35%, 100% 75%, 100% 100%);
+}
+
+.bg2 .far,
+.bg2 .near {
+    clip-path: polygon(0 100%, 0 60%, 20% 45%, 40% 62%, 60% 42%, 80% 60%, 100% 48%, 100% 100%);
+}
+
+.bg3 .far,
+.bg3 .near {
+    clip-path: polygon(0 100%, 0 70%, 6% 70%, 10% 20%, 14% 70%, 30% 70%, 35% 10%, 40% 70%, 60% 70%, 66% 30%, 72% 70%, 88% 70%, 92% 15%, 96% 70%, 100% 70%, 100% 100%);
+}
+
+.tower {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+}
+
+.tower i {
+    display: block;
+    width: calc(var(--w) * 1px);
+    height: 14px;
+    position: relative;
+    background: linear-gradient(hsl(var(--bh) 55% 56%), hsl(var(--bh) 58% 40%));
+    box-shadow: inset 0 0 0 1px #ffffff26;
+}
+
+.tower i::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    width: 100%;
+    height: 5px;
+    background: hsl(var(--bh) 60% 72%);
+    transform: skewX(-45deg);
+    transform-origin: bottom left;
+}
+
+.tower i::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: hsl(var(--bh) 55% 28%);
+    transform: skewY(-45deg);
+    transform-origin: top left;
+}
